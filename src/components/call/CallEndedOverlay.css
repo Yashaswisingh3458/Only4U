@@ -1,0 +1,110 @@
+@import './callTheme.css';
+
+.callEndedRoot {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(ellipse 90% 70% at 50% 20%, rgba(192, 38, 211, 0.2), transparent 55%),
+    radial-gradient(ellipse 80% 50% at 80% 90%, rgba(124, 58, 237, 0.18), transparent 50%),
+    linear-gradient(165deg, var(--call-romance-deep) 0%, var(--call-romance-mid) 50%, #12081f 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  opacity: 0;
+  animation: callEndedEnter 0.55s var(--call-transition) forwards;
+}
+
+@keyframes callEndedEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.callEndedCard {
+  text-align: center;
+  padding: 36px 40px 32px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(28px) saturate(1.2);
+  -webkit-backdrop-filter: blur(28px) saturate(1.2);
+  box-shadow: var(--call-glow-violet), 0 0 0 1px rgba(251, 113, 133, 0.06), 0 24px 80px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  max-width: 320px;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(18px) scale(0.94);
+  animation: callEndedCardUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+@keyframes callEndedCardUp {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.callEndedHeart {
+  display: inline-block;
+  font-size: 28px;
+  line-height: 1;
+  background: linear-gradient(135deg, #f472b6, #a855f7, #ec4899);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 16px rgba(236, 72, 153, 0.65));
+  animation: callEndedHeartGlow 2s ease-in-out infinite;
+}
+
+@keyframes callEndedHeartGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 12px rgba(236, 72, 153, 0.5));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 22px rgba(192, 38, 211, 0.85));
+    transform: scale(1.06);
+  }
+}
+
+.callEndedTitle {
+  margin: 16px 0 6px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #fdf4ff;
+}
+
+.callEndedSub {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(249, 168, 212, 0.85);
+}
+
+.callEndedBar {
+  margin-top: 22px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(236, 72, 153, 0.8), rgba(124, 58, 237, 0.9), transparent);
+  background-size: 200% 100%;
+  animation: callEndedBarShine 1.8s ease-in-out infinite;
+}
+
+@keyframes callEndedBarShine {
+  0%,
+  100% {
+    opacity: 0.6;
+    background-position: 0% 50%;
+  }
+  50% {
+    opacity: 1;
+    background-position: 100% 50%;
+  }
+}

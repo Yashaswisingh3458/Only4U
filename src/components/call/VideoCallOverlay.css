@@ -1,0 +1,322 @@
+@import './callTheme.css';
+
+.videoCallRoot {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  background: var(--call-romance-deep);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  opacity: 0;
+  animation: videoCallFadeIn 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes videoCallFadeIn {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+.videoCallPartner {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.videoCallPartnerBg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    155deg,
+    var(--call-romance-deep) 0%,
+    #2d1b4e 35%,
+    var(--call-romance-mid) 55%,
+    #3b0764 100%
+  );
+}
+
+.videoCallPartnerGrid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.15;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: videoCallGridDrift 24s linear infinite;
+}
+
+@keyframes videoCallGridDrift {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-48px, -48px);
+  }
+}
+
+.videoCallPartnerGlow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(236, 72, 153, 0.32), transparent 60%),
+    radial-gradient(ellipse at 30% 70%, rgba(124, 58, 237, 0.28), transparent 55%);
+  animation: videoCallGlowPulse 5s ease-in-out infinite;
+}
+
+.videoCallPartnerShimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.04) 40%,
+    rgba(249, 168, 212, 0.14) 50%,
+    rgba(255, 255, 255, 0.05) 60%,
+    transparent 100%
+  );
+  background-size: 220% 100%;
+  animation: callShimmer 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes videoCallGlowPulse {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.videoCallPartnerPlaceholder {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 24px;
+}
+
+.videoCallPartnerLabel {
+  margin: 0 0 8px;
+  font-size: clamp(20px, 4.5vw, 26px);
+  font-weight: 800;
+  color: #fdf4ff;
+  letter-spacing: -0.03em;
+  text-shadow: 0 2px 28px rgba(124, 58, 237, 0.45);
+}
+
+.videoCallPartnerHint {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(249, 168, 212, 0.88);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.videoCallSelf {
+  position: absolute;
+  top: max(56px, calc(env(safe-area-inset-top) + 44px));
+  left: max(16px, env(safe-area-inset-left));
+  width: min(32vw, 168px);
+  max-width: 42%;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  z-index: 5;
+  transform: translateZ(0);
+  animation: videoCallSelfPop 0.55s cubic-bezier(0.34, 1.4, 0.64, 1) 0.15s both;
+}
+
+@keyframes videoCallSelfPop {
+  from {
+    opacity: 0;
+    transform: scale(0.88) translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.videoCallSelfInner {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, rgba(124, 58, 237, 0.65), rgba(236, 72, 153, 0.45));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.videoCallSelfInner.camOff {
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+}
+
+.videoCallSelfBadge {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: rgba(226, 232, 240, 0.85);
+  text-transform: uppercase;
+}
+
+.videoCallSelfInitial {
+  font-size: 28px;
+  font-weight: 900;
+  color: #fff;
+  opacity: 0.95;
+}
+
+.videoCallDim {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+.videoCallControlsBar {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 6;
+  padding: 20px 20px max(28px, env(safe-area-inset-bottom));
+  background: linear-gradient(
+    to top,
+    rgba(15, 6, 24, 0.92),
+    rgba(26, 10, 46, 0.55) 55%,
+    transparent
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.videoCallControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.videoCallFab {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 1px solid var(--call-glass-border);
+  background: var(--call-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #fce7f3;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform var(--call-transition-fast), background 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+.videoCallFab:hover {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: var(--call-glow-violet);
+}
+
+.videoCallFab:active {
+  transform: scale(0.94);
+}
+
+.videoCallFabActive {
+  background: rgba(192, 38, 211, 0.35);
+  border-color: rgba(236, 72, 153, 0.5);
+  box-shadow: var(--call-glow-rose);
+}
+
+.videoCallFabEnd {
+  width: 68px;
+  height: 68px;
+  background: linear-gradient(180deg, #fb7185, #e11d48);
+  border: none;
+  color: #fff;
+  box-shadow: 0 14px 44px rgba(225, 29, 72, 0.55);
+}
+
+.videoCallFabEnd:hover {
+  background: linear-gradient(180deg, #fda4af, #f43f5e);
+  box-shadow: 0 18px 52px rgba(225, 29, 72, 0.65);
+}
+
+.videoCallFabIcon {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.videoCallFabEnd .videoCallFabIcon {
+  width: 28px;
+  height: 28px;
+}
+
+.videoCallTopBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 7;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: max(12px, env(safe-area-inset-top)) 16px 12px;
+  pointer-events: none;
+}
+
+.videoCallTopBar > * {
+  pointer-events: auto;
+}
+
+.videoCallMin {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--call-glass-border);
+  background: var(--call-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: rgba(253, 244, 255, 0.9);
+  font-size: 20px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform var(--call-transition-fast), box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.videoCallMin:hover {
+  transform: scale(1.08);
+  box-shadow: var(--call-glow-rose);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.videoCallSpacer {
+  width: 44px;
+}

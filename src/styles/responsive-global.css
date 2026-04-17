@@ -1,0 +1,36 @@
+/* App-wide responsive polish — mobile → desktop */
+
+body {
+  overflow: hidden;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  overflow-x: hidden;
+}
+
+/* Small phones: slightly smaller base tap areas where grids are tight */
+@media (max-width: 360px) {
+  .homeDashGrid {
+    gap: 10px !important;
+  }
+}
+
+.gamesHubShell,
+.spinWheelPage {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Landscape phones — in-flow Moments CTA stays compact */
+@media (max-height: 500px) and (orientation: landscape) {
+  .momentsFab {
+    padding: 12px 16px;
+    font-size: 14px;
+    margin-top: 12px;
+  }
+}
